@@ -1,0 +1,122 @@
+{
+  "seed": 20250106,
+  "scale": 1.0,
+  "nodes": 24284,
+  "edges": 49960,
+  "lines": {
+    "approved": 10051,
+    "credit": 23,
+    "flagged": 404
+  },
+  "rules": {
+    "R01-base-rate": {
+      "tp": 47,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 114.75,
+      "found_overcharge": 114.75,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R02-missed-discount": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 548.92,
+      "found_overcharge": 548.92,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R03-zone": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 163.19,
+      "found_overcharge": 163.19,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R04-weight": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 605.91,
+      "found_overcharge": 605.91,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R05-accessorial-not-in-contract": {
+      "tp": 47,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 295.32,
+      "found_overcharge": 295.32,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R06-accessorial-price": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 81.57,
+      "found_overcharge": 81.57,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R07-accessorial-without-cause": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 112.95,
+      "found_overcharge": 112.95,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R08-duplicate-billing": {
+      "tp": 47,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 1655.52,
+      "found_overcharge": 1655.52,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R09-fuel-surcharge": {
+      "tp": 47,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 31.03,
+      "found_overcharge": 31.03,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R10-late-delivery-refund": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "seeded_overcharge": 2678.71,
+      "found_overcharge": 2678.71,
+      "amount_mismatches": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "total": {
+    "tp": 404,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "seeded_overcharge": 6287.87,
+    "found_overcharge": 6287.87
+  }
+}

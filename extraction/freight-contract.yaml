@@ -1,0 +1,161 @@
+# graphrag-rs extraction schema for parcel transportation agreements.
+#
+# Every term is named "<agreement number> clause <clause number>", e.g.
+# "KES-HAR-2025 clause 3.1". graphrag-rs identifies an entity by its name, so a
+# bare "Residential delivery" would merge that clause across all six contracts.
+#
+# Money and rates are digits and a decimal point only: no currency symbol, no
+# percent sign. A percentage is written as its number of percent (17, not 0.17).
+
+schema_version: 1
+description: >
+  Parcel transportation agreements between a carrier and a shipper: the
+  discount per service, the price of each accessorial charge, the fuel
+  surcharge tables and the service guarantee.
+
+entities:
+  Agreement:
+    description: >
+      The agreement itself. Name it by its agreement number exactly as printed,
+      e.g. "KES-HAR-2025".
+    properties:
+      number:
+        type: string
+        required: true
+        description: The agreement number as printed
+      carrier:
+        type: string
+        required: true
+        description: The carrier party's name
+      shipper:
+        type: string
+        required: true
+        description: The shipper party's name
+      effective_from:
+        type: date
+        required: true
+      effective_to:
+        type: date
+        required: true
+
+  Discount:
+    description: >
+      A discount off the published rate for one service. Name it
+      "<agreement number> clause <clause number>".
+    properties:
+      clause:
+        type: string
+        required: true
+        description: The clause number as printed, e.g. "3.1"
+      service:
+        type: string
+        required: true
+        description: The service code as printed, e.g. GROUND, 2DAY, OVERNIGHT
+      discount_pct:
+        type: number
+        required: true
+        description: The discount in percent, e.g. 17 for "less 17%"
+
+  AccessorialCharge:
+    description: >
+      A per-package charge for an accessorial service. Name it
+      "<agreement number> clause <clause number>".
+    properties:
+      clause:
+        type: string
+        required: true
+      code:
+        type: string
+        required: true
+        description: The charge code in parentheses, e.g. RES, SIG, AHS
+      price:
+        type: number
+        required: true
+        description: Price per package in dollars, e.g. 4.33
+
+  FuelTable:
+    description: >
+      A fuel surcharge table: a base percentage at a base index price, plus a
+      step per price increment above it. Name it
+      "<agreement number> clause <clause number>".
+    properties:
+      clause:
+        type: string
+        required: true
+      services:
+        type: string
+        required: true
+        description: The services it applies to, as printed, e.g. "GROUND" or "2DAY and OVERNIGHT"
+      index:
+        type: string
+        required: true
+        description: >
+          Which price the table follows: "diesel" for the EIA weekly US diesel
+          price, "jet" for the EIA US Gulf Coast jet fuel spot price
+      base_pct:
+        type: number
+        required: true
+        description: The surcharge in percent at the base price, e.g. 13.5
+      base_price:
+        type: number
+        required: true
+        description: The base index price in dollars per gallon, e.g. 3.30
+      step_points:
+        type: number
+        required: true
+        description: Percentage points added per step, e.g. 0.25
+      step_price:
+        type: number
+        required: true
+        description: The price increment per step in dollars, e.g. 0.10
+
+  ServiceGuarantee:
+    description: >
+      A money-back guarantee on delivery dates. Name it
+      "<agreement number> clause <clause number>".
+    properties:
+      clause:
+        type: string
+        required: true
+      services:
+        type: string
+        required: true
+        description: The services guaranteed, as printed
+      remedy:
+        type: string
+        required: true
+        description: What the shipper receives when the guarantee is missed
+
+# Every clause belongs to exactly one agreement. The agreement number is
+# printed at the foot of every page, so a clause is linked even when the
+# agreement's first page is not in the same chunk.
+relationships:
+  DISCOUNT_IN:
+    from: Discount
+    to: Agreement
+    description: >
+      Every Discount belongs to the agreement whose number is printed at the
+      foot of its page. Always state this link.
+  ACCESSORIAL_IN:
+    from: AccessorialCharge
+    to: Agreement
+    description: >
+      Every AccessorialCharge belongs to the agreement whose number is printed
+      at the foot of its page. Always state this link.
+  FUEL_TABLE_IN:
+    from: FuelTable
+    to: Agreement
+    description: >
+      Every FuelTable belongs to the agreement whose number is printed at the
+      foot of its page. Always state this link.
+  GUARANTEE_IN:
+    from: ServiceGuarantee
+    to: Agreement
+    description: >
+      Every ServiceGuarantee belongs to the agreement whose number is printed
+      at the foot of its page. Always state this link.
+
+extraction:
+  reject_unknown_entity_types: true
+  reject_unknown_relationship_types: true
+  enforce_relationship_endpoints: true

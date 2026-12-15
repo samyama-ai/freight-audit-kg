@@ -1,0 +1,24 @@
+# Client-side description of the server. The server reads the engine URL and
+# graph from the environment (FREIGHT_AUDIT_KG_URL, FREIGHT_AUDIT_KG_GRAPH), not
+# from this file. With no URL it loads and audits an embedded graph at start-up.
+server:
+  name: freight-audit-kg
+  description: Query the freight audit knowledge graph - findings, claims, contract clauses and the audit log
+  command: python -m mcp_server.server
+  env:
+    - FREIGHT_AUDIT_KG_URL
+    - FREIGHT_AUDIT_KG_GRAPH
+graph:
+  host: 127.0.0.1
+  port: 8080
+  tenant: freight-audit
+tools:
+  - audit_summary
+  - recoverable_by_carrier
+  - why_flagged
+  - shipment_lines
+  - top_claims
+  - unclaimed_refunds
+  - contract_terms
+  - list_rules
+  - audit_log

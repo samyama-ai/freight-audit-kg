@@ -1,0 +1,35 @@
+[project]
+name = "freight-audit-kg"
+version = "0.1.0"
+description = "Freight and parcel invoice audit knowledge graph built on Samyama"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "samyama>=1.11.0",
+    "requests>=2.31",
+    "rich>=13.0",
+    "click>=8.0",
+    "fastmcp>=0.1.0",
+    "xlrd>=2.0",
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.1.0", "pyyaml>=6.0", "pypdf>=4.0"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["etl*", "audit*", "mcp_server*", "demo*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]

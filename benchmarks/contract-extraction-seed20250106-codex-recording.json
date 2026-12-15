@@ -1,0 +1,437 @@
+{
+  "seed": 20250106,
+  "scale": 1.0,
+  "provider": "codex-cli",
+  "model": "codex-cli default model",
+  "graphrag_rs": "graphrag-rs 0.1.0",
+  "graphrag_rs_commit": "7b74b21",
+  "schema": "extraction/freight-contract.yaml",
+  "run_at": "2026-10-27T04:52:37+00:00",
+  "documents": 6,
+  "ingest_summary": [
+    "Ingestion complete: 6 documents (0 skipped), 12 chunks (0 failed)",
+    "Graph now holds 60 nodes and 48 edges (from 66 entity and 48 relationship upserts)",
+    "Not written: 0 dangling relationships, 6 entities, 12 relationships and 0 properties rejected by schema",
+    "Conflicting claims recorded: 2"
+  ],
+  "ingest_warnings": [
+    "graphrag_rs::ingest: JUN-LUM-2025.pdf (p. 6-8): rejected JUN-LUM-2025 \u2014 required property 'carrier' is missing",
+    "graphrag_rs::ingest: JUN-LUM-2025.pdf (p. 6-8): rejected JUN-LUM-2025 clause 5.2-[FUEL_TABLE_IN]->JUN-LUM-2025 \u2014 target 'JUN-LUM-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: JUN-LUM-2025.pdf (p. 6-8): rejected JUN-LUM-2025 clause 6.1-[GUARANTEE_IN]->JUN-LUM-2025 \u2014 target 'JUN-LUM-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: JUN-LUM-2025.pdf (p. 6-8): 'JUN-LUM-2025 clause 5.2.base_price' already holds 2.0, and this document claims 2 \u2014 keeping 2.0 and recording the conflict",
+    "graphrag_rs::ingest: JUN-RID-2025.pdf (p. 6-8): rejected JUN-RID-2025 \u2014 required property 'effective_from' is missing",
+    "graphrag_rs::ingest: JUN-RID-2025.pdf (p. 6-8): rejected JUN-RID-2025 clause 5.2-[FUEL_TABLE_IN]->JUN-RID-2025 \u2014 target 'JUN-RID-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: JUN-RID-2025.pdf (p. 6-8): rejected JUN-RID-2025 clause 6.1-[GUARANTEE_IN]->JUN-RID-2025 \u2014 target 'JUN-RID-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-HAR-2025.pdf (p. 6-8): rejected KES-HAR-2025 \u2014 required property 'effective_from' is missing",
+    "graphrag_rs::ingest: KES-HAR-2025.pdf (p. 6-8): rejected KES-HAR-2025 clause 5.2-[FUEL_TABLE_IN]->KES-HAR-2025 \u2014 target 'KES-HAR-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-HAR-2025.pdf (p. 6-8): rejected KES-HAR-2025 clause 6.1-[GUARANTEE_IN]->KES-HAR-2025 \u2014 target 'KES-HAR-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-LUM-2025.pdf (p. 6-8): rejected KES-LUM-2025 \u2014 required property 'effective_from' is missing",
+    "graphrag_rs::ingest: KES-LUM-2025.pdf (p. 6-8): rejected KES-LUM-2025 clause 5.2-[FUEL_TABLE_IN]->KES-LUM-2025 \u2014 target 'KES-LUM-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-LUM-2025.pdf (p. 6-8): rejected KES-LUM-2025 clause 6.1-[GUARANTEE_IN]->KES-LUM-2025 \u2014 target 'KES-LUM-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-RID-2025.pdf (p. 6-8): rejected KES-RID-2025 \u2014 required property 'effective_from' is missing",
+    "graphrag_rs::ingest: KES-RID-2025.pdf (p. 6-8): rejected KES-RID-2025 clause 5.2-[FUEL_TABLE_IN]->KES-RID-2025 \u2014 target 'KES-RID-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-RID-2025.pdf (p. 6-8): rejected KES-RID-2025 clause 6.1-[GUARANTEE_IN]->KES-RID-2025 \u2014 target 'KES-RID-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: KES-RID-2025.pdf (p. 6-8): 'KES-RID-2025 clause 5.2.base_price' already holds 2.0, and this document claims 2 \u2014 keeping 2.0 and recording the conflict",
+    "graphrag_rs::ingest: MER-HAR-2025.pdf (p. 6-8): rejected MER-HAR-2025 \u2014 required property 'effective_from' is missing",
+    "graphrag_rs::ingest: MER-HAR-2025.pdf (p. 6-8): rejected MER-HAR-2025 clause 5.2-[FUEL_TABLE_IN]->MER-HAR-2025 \u2014 target 'MER-HAR-2025' was not among the extracted entities",
+    "graphrag_rs::ingest: MER-HAR-2025.pdf (p. 6-8): rejected MER-HAR-2025 clause 6.1-[GUARANTEE_IN]->MER-HAR-2025 \u2014 target 'MER-HAR-2025' was not among the extracted entities"
+  ],
+  "entities": {
+    "expected": 60,
+    "found": 60,
+    "invented": [],
+    "recall": 1.0
+  },
+  "values": {
+    "checked": 174,
+    "correct": 174,
+    "accuracy": 1.0
+  },
+  "pages": {
+    "checked": 60,
+    "correct": 12,
+    "accuracy": 0.2
+  },
+  "links": {
+    "expected": 54,
+    "found": 48,
+    "rate": 0.8889
+  },
+  "not_scored": [
+    "ServiceGuarantee.remedy"
+  ],
+  "mismatches": [
+    {
+      "entity": "JUN-LUM-2025 clause 3.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 3.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 3.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 4.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 4.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 4.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 5.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 6,
+      "cited": "JUN-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 6.1",
+      "check": "source_page",
+      "got": 6,
+      "want": 7,
+      "cited": "JUN-LUM-2025.pdf (p. 6-8)"
+    },
+    {
+      "entity": "JUN-LUM-2025 clause 6.1",
+      "check": "linked",
+      "got": null,
+      "want": "GUARANTEE_IN -> JUN-LUM-2025"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 3.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 3.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 3.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 4.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 4.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 4.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 5.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 6,
+      "cited": "JUN-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 6.1",
+      "check": "source_page",
+      "got": 6,
+      "want": 7,
+      "cited": "JUN-RID-2025.pdf (p. 6-8)"
+    },
+    {
+      "entity": "JUN-RID-2025 clause 6.1",
+      "check": "linked",
+      "got": null,
+      "want": "GUARANTEE_IN -> JUN-RID-2025"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 3.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 3.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 3.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 4.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 4.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 4.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 5.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 6,
+      "cited": "KES-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 6.1",
+      "check": "source_page",
+      "got": 6,
+      "want": 7,
+      "cited": "KES-HAR-2025.pdf (p. 6-8)"
+    },
+    {
+      "entity": "KES-HAR-2025 clause 6.1",
+      "check": "linked",
+      "got": null,
+      "want": "GUARANTEE_IN -> KES-HAR-2025"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 3.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 3.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 3.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 4.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 4.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 4.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 5.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 6,
+      "cited": "KES-LUM-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 6.1",
+      "check": "source_page",
+      "got": 6,
+      "want": 7,
+      "cited": "KES-LUM-2025.pdf (p. 6-8)"
+    },
+    {
+      "entity": "KES-LUM-2025 clause 6.1",
+      "check": "linked",
+      "got": null,
+      "want": "GUARANTEE_IN -> KES-LUM-2025"
+    },
+    {
+      "entity": "KES-RID-2025 clause 3.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 3.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 3.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 4.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 4.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 4.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 5.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 6,
+      "cited": "KES-RID-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 6.1",
+      "check": "source_page",
+      "got": 6,
+      "want": 7,
+      "cited": "KES-RID-2025.pdf (p. 6-8)"
+    },
+    {
+      "entity": "KES-RID-2025 clause 6.1",
+      "check": "linked",
+      "got": null,
+      "want": "GUARANTEE_IN -> KES-RID-2025"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 3.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 3.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 3.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 3,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 4.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 4.2",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 4.3",
+      "check": "source_page",
+      "got": 1,
+      "want": 5,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 5.1",
+      "check": "source_page",
+      "got": 1,
+      "want": 6,
+      "cited": "MER-HAR-2025.pdf (p. 1-6)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 6.1",
+      "check": "source_page",
+      "got": 6,
+      "want": 7,
+      "cited": "MER-HAR-2025.pdf (p. 6-8)"
+    },
+    {
+      "entity": "MER-HAR-2025 clause 6.1",
+      "check": "linked",
+      "got": null,
+      "want": "GUARANTEE_IN -> MER-HAR-2025"
+    }
+  ]
+}
