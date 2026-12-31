@@ -165,6 +165,51 @@ because findings produced on it may be wrong.
 
 ## Schema
 
+<!-- schema:begin -->
+<!-- samyama schema freight-audit-kg.sgsnap | Samyama Graph v1.20.0 | sha256 6aab64f2aaf5cc24c8c3df07f34c65d1f1988d5a4f6e49f27d6f29ba29057c58 | 2026-12-24 -->
+```mermaid
+graph LR
+    AuditFinding["AuditFinding<br/>404"]
+    AuditLogEntry["AuditLogEntry<br/>10"]
+    AuditRule["AuditRule<br/>10"]
+    Carrier["Carrier<br/>3"]
+    Contract["Contract<br/>6"]
+    ContractTerm["ContractTerm<br/>54"]
+    Facility["Facility<br/>4"]
+    FuelWeek["FuelWeek<br/>62"]
+    Invoice["Invoice<br/>76"]
+    InvoiceLine["InvoiceLine<br/>10478"]
+    RateCard["RateCard<br/>693"]
+    Service["Service<br/>9"]
+    Shipment["Shipment<br/>4000"]
+    Shipper["Shipper<br/>3"]
+    TrackingEvent["TrackingEvent<br/>8000"]
+    ZIP3["ZIP3<br/>896"]
+    AuditFinding -->|"AGAINST_TERM (310)"| ContractTerm
+    AuditFinding -->|"BY_RULE (404)"| AuditRule
+    AuditFinding -->|"ON_LINE (404)"| InvoiceLine
+    AuditLogEntry -->|"RAN (10)"| AuditRule
+    Carrier -->|"OFFERS (9)"| Service
+    Contract -->|"HAS_TERM (54)"| ContractTerm
+    Contract -->|"WITH_CARRIER (6)"| Carrier
+    Facility -->|"LOCATED_IN (4)"| ZIP3
+    Invoice -->|"BILLED_TO (76)"| Shipper
+    Invoice -->|"HAS_LINE (10478)"| InvoiceLine
+    Invoice -->|"ISSUED_BY (76)"| Carrier
+    Invoice -->|"UNDER_CONTRACT (76)"| Contract
+    InvoiceLine -->|"FOR_SHIPMENT (10478)"| Shipment
+    Service -->|"HAS_RATE (693)"| RateCard
+    Shipment -->|"DEST_ZIP3 (4000)"| ZIP3
+    Shipment -->|"FROM_FACILITY (4000)"| Facility
+    Shipment -->|"HAS_EVENT (8000)"| TrackingEvent
+    Shipment -->|"IN_FUEL_WEEK (4000)"| FuelWeek
+    Shipment -->|"UNDER_CONTRACT (4000)"| Contract
+    Shipment -->|"VIA_SERVICE (4000)"| Service
+    Shipper -->|"OPERATES (4)"| Facility
+    Shipper -->|"PARTY_TO (6)"| Contract
+```
+<!-- schema:end -->
+
 **Node labels** -- ZIP3, FuelWeek, Carrier, Service, RateCard, Shipper, Facility, Contract, ContractTerm, Shipment, TrackingEvent, Invoice, InvoiceLine, AuditRule, AuditFinding, AuditLogEntry
 **Edge types** -- OFFERS, HAS_RATE, OPERATES, LOCATED_IN, PARTY_TO, WITH_CARRIER, HAS_TERM, FROM_FACILITY, DEST_ZIP3, VIA_SERVICE, UNDER_CONTRACT, IN_FUEL_WEEK, HAS_EVENT, ISSUED_BY, BILLED_TO, HAS_LINE, FOR_SHIPMENT, BY_RULE, ON_LINE, AGAINST_TERM, RAN
 **Data sources** -- US Census Bureau 2023 Gazetteer (ZCTA), public domain; US EIA weekly retail No. 2 diesel price, public domain; US EIA weekly US Gulf Coast jet fuel spot price, public domain
